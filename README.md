@@ -15,13 +15,12 @@ progres belajar) berada di *custom class* PBO pada `app/Domain`, `app/Services`,
 | | |
 |---|---|
 | Nama | **Ingka Amelia** |
-| NPM | _ **2025606601003** _ |
-| Kelas | _ **A**_ |
-| Semester | _**3** _ |
-| Mata kuliah | _ **Pemograman Berorientasi Objek** _ |
-| Dosen Pengampu | _ **Baskoro, S.Kom., M.T.I.** _ |
-| Tahun Akademik | _ **2025-sekarang** _ |
-
+| NPM | 2025606601003 |
+| Kelas | A |
+| Semester | 3 |
+| Mata kuliah | Pemrograman Berorientasi Objek |
+| Dosen Pengampu | Baskoro, S.Kom., M.T.I. |
+| Tahun Akademik | 2025-sekarang |
 
 ## 3. Teknologi yang Digunakan
 
