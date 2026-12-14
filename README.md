@@ -15,8 +15,13 @@ progres belajar) berada di *custom class* PBO pada `app/Domain`, `app/Services`,
 | | |
 |---|---|
 | Nama | **Ingka Amelia** |
-| NPM | _(isi NPM kamu)_ |
-| Kelas | _(isi kelas kamu)_ |
+| NPM | _( 2025606601003 )_ |
+| Kelas | _( A )_ |
+| Semester | _( 3 )_ |
+| Mata kuliah | _( Pemograman Berorientasi Objek )_ |
+| Dosen Pengampu | _( Baskoro, S.Kom., M.T.I. )_ |
+| Tahun Akademik | _( 2025-sekarang )_ |
+
 
 ## 3. Teknologi yang Digunakan
 
@@ -83,7 +88,7 @@ Prasyarat: PHP ≥ 8.3 (ekstensi `pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`),
 
 ```bash
 # 1. Clone
-git clone https://github.com/<username-kamu>/pbo-laravel-03-lms.git
+git clone https://github.com/<ingka amelia >/pbo-laravel-03-lms.git
 cd pbo-laravel-03-lms
 
 # 2. Install dependency
@@ -119,4 +124,4 @@ Menjalankan pengujian: `php artisan test`
 
 ## 8. Video Demonstrasi
 
-📺 _(tempel tautan YouTube di sini)_
+📺 _( Video Youtobe Menyusul )_
