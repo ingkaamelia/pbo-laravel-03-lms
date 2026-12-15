@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Course;
+use App\Services\AttendanceService;
 use App\Services\EnrollmentService;
 use App\Services\ProgressService;
 use Illuminate\Http\RedirectResponse;
@@ -17,6 +18,7 @@ class CourseController extends Controller
     public function __construct(
         private ProgressService $progress,
         private EnrollmentService $enrollments,
+        private AttendanceService $attendance,
     ) {
     }
 
@@ -49,6 +51,7 @@ class CourseController extends Controller
             'enrolled' => $enrolled,
             'completions' => $enrolled && ! $user->isAdmin() ? $this->progress->completionsFor($user, $course) : [],
             'percentage' => $user->isAdmin() ? null : $this->progress->percentage($user, $course),
+            'attendance' => $enrolled && ! $user->isAdmin() ? $this->attendance->summary($user, $course) : null,
         ]);
     }
 
@@ -81,17 +84,6 @@ class CourseController extends Controller
         $course->delete();
 
         return redirect()->route('courses.index')->with('success', 'Kelas dihapus.');
-    }
-
-    /** Fitur pembeda: sertifikat penyelesaian (hanya jika progres 100%). */
-    public function certificate(Request $request, Course $course): View|RedirectResponse
-    {
-        $user = $request->user();
-        if ($this->progress->percentage($user, $course) < 100) {
-            return redirect()->route('courses.show', $course)->with('error', 'Selesaikan semua materi untuk mendapatkan sertifikat.');
-        }
-
-        return view('courses.certificate', ['course' => $course->load('instructor'), 'user' => $user]);
     }
 
     private function validated(Request $request, ?Course $course = null): array

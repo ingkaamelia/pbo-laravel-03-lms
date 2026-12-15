@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\Assignment;
+use App\Models\AttendanceSession;
 use App\Models\Course;
+use App\Models\CourseModule;
 use App\Models\Enrollment;
 use App\Models\Submission;
 use App\Models\User;
@@ -47,6 +49,19 @@ class DashboardService
                 ->limit(5)
                 ->get(),
             'average' => $this->averageScore($user),
+            // Ujian UTS/UAS yang belum ditutup pada kelas yang diikuti.
+            'exams' => CourseModule::with('course')
+                ->whereIn('course_id', $courseIds)
+                ->whereIn('exam_type', ['uts', 'uas'])
+                ->where(fn ($q) => $q->whereNull('closes_at')->orWhere('closes_at', '>=', now()))
+                ->orderBy('opens_at')
+                ->limit(5)
+                ->get(),
+            // Sesi presensi yang sedang dibuka dosen.
+            'openAttendance' => AttendanceSession::with('course')
+                ->whereIn('course_id', $courseIds)
+                ->where('is_open', true)
+                ->get(),
         ];
     }
 

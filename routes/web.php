@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CourseController;
@@ -56,6 +57,12 @@ Route::middleware('auth')->group(function () {
         Route::delete('assignments/{assignment}', [AssignmentController::class, 'destroy'])->name('assignments.destroy');
         Route::post('submissions/{submission}/grade', [SubmissionController::class, 'grade'])->name('submissions.grade');
 
+        Route::post('courses/{course}/attendance', [AttendanceController::class, 'store'])->name('attendance.store');
+        Route::get('courses/{course}/attendance/{attendanceSession}', [AttendanceController::class, 'show'])->whereNumber('attendanceSession')->name('attendance.show');
+        Route::put('courses/{course}/attendance/{attendanceSession}', [AttendanceController::class, 'update'])->name('attendance.update');
+        Route::post('courses/{course}/attendance/{attendanceSession}/toggle', [AttendanceController::class, 'toggle'])->name('attendance.toggle');
+        Route::delete('courses/{course}/attendance/{attendanceSession}', [AttendanceController::class, 'destroy'])->name('attendance.destroy');
+
         Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
         Route::get('reports/{course}', [ReportController::class, 'show'])->name('reports.show');
         Route::get('reports/{course}/csv', [ReportController::class, 'csv'])->name('reports.csv');
@@ -64,9 +71,11 @@ Route::middleware('auth')->group(function () {
     // ---------- Semua user yang login ----------
     Route::get('courses', [CourseController::class, 'index'])->name('courses.index');
     Route::get('courses/{course}', [CourseController::class, 'show'])->whereNumber('course')->name('courses.show');
-    Route::get('courses/{course}/certificate', [CourseController::class, 'certificate'])->name('courses.certificate');
     Route::post('courses/{course}/enroll', [EnrollmentController::class, 'store'])->name('courses.enroll');
     Route::delete('courses/{course}/enroll', [EnrollmentController::class, 'destroy'])->name('courses.unenroll');
+
+    Route::get('courses/{course}/attendance', [AttendanceController::class, 'index'])->whereNumber('course')->name('attendance.index');
+    Route::post('courses/{course}/attendance/{attendanceSession}/present', [AttendanceController::class, 'present'])->name('attendance.present');
 
     Route::get('courses/{course}/modules/{module}', [ModuleController::class, 'show'])->whereNumber('module')->name('modules.show');
     Route::post('courses/{course}/modules/{module}/complete', [ModuleController::class, 'complete'])->name('modules.complete');

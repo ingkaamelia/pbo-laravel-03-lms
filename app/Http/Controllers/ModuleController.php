@@ -124,14 +124,25 @@ class ModuleController extends Controller
             'video_url' => ['required_if:type,video', 'nullable', 'url', 'max:255'],
             'duration_minutes' => ['required_if:type,video', 'nullable', 'integer', 'min:1', 'max:600'],
             'passing_score' => ['required_if:type,quiz', 'nullable', 'integer', 'min:1', 'max:100'],
+            'exam_type' => ['nullable', 'in:kuis,uts,uas'],
+            'opens_at' => ['nullable', 'date'],
+            'closes_at' => ['nullable', 'date', 'after:opens_at'],
+            'max_attempts' => ['nullable', 'integer', 'min:1', 'max:10'],
         ]);
 
         // Bersihkan field yang tidak relevan untuk tipe terpilih.
         if ($data['type'] === 'video') {
             $data['passing_score'] = null;
+            $data['exam_type'] = 'kuis';
+            $data['opens_at'] = $data['closes_at'] = $data['max_attempts'] = null;
         } else {
             $data['video_url'] = null;
             $data['duration_minutes'] = null;
+            $data['exam_type'] = $data['exam_type'] ?? 'kuis';
+            // UTS/UAS secara bawaan hanya boleh dikerjakan 1x.
+            if (in_array($data['exam_type'], ['uts', 'uas'], true) && empty($data['max_attempts'])) {
+                $data['max_attempts'] = 1;
+            }
         }
 
         return $data;

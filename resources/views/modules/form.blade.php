@@ -3,7 +3,7 @@
 @section('content')
 <a href="{{ route('courses.show', $course) }}" class="small">&larr; {{ $course->title }}</a>
 <div class="card mt-2 mb-4"><div class="card-body">
-    <h4>{{ $module->exists ? 'Edit' : 'Tambah' }} Materi</h4>
+    <h4>{{ $module->exists ? 'Edit' : 'Tambah' }} Aktivitas</h4>
     <form method="POST" action="{{ $module->exists ? route('modules.update', [$course, $module]) : route('modules.store', $course) }}">
         @csrf @if($module->exists) @method('PUT') @endif
         <div class="row">
@@ -11,7 +11,7 @@
             <div class="col-md-3 mb-3"><label class="form-label">Tipe</label>
                 <select name="type" id="type" class="form-select">
                     <option value="video" @selected(old('type', $module->type) === 'video')>Video</option>
-                    <option value="quiz" @selected(old('type', $module->type) === 'quiz')>Kuis</option>
+                    <option value="quiz" @selected(old('type', $module->type) === 'quiz')>Kuis / Ujian (UTS, UAS)</option>
                 </select></div>
             <div class="col-md-3 mb-3"><label class="form-label">Urutan</label><input type="number" name="position" min="1" class="form-control" value="{{ old('position', $module->position) }}" required></div>
         </div>
@@ -21,7 +21,17 @@
             <div class="col-md-4 mb-3"><label class="form-label">Durasi (menit)</label><input type="number" name="duration_minutes" min="1" class="form-control" value="{{ old('duration_minutes', $module->duration_minutes) }}"></div>
         </div>
         <div id="quiz-fields" class="row">
-            <div class="col-md-4 mb-3"><label class="form-label">Nilai kelulusan (1-100)</label><input type="number" name="passing_score" min="1" max="100" class="form-control" value="{{ old('passing_score', $module->passing_score) }}"></div>
+            <div class="col-md-3 mb-3"><label class="form-label">Jenis</label>
+                <select name="exam_type" class="form-select">
+                    @foreach (\App\Models\CourseModule::EXAM_LABELS as $k => $label)
+                        <option value="{{ $k }}" @selected(old('exam_type', $module->examType()) === $k)>{{ $label }}{{ $k === 'kuis' ? '' : ' (ujian)' }}</option>
+                    @endforeach
+                </select></div>
+            <div class="col-md-3 mb-3"><label class="form-label">Nilai kelulusan (1-100)</label><input type="number" name="passing_score" min="1" max="100" class="form-control" value="{{ old('passing_score', $module->passing_score) }}"></div>
+            <div class="col-md-3 mb-3"><label class="form-label">Dibuka (opsional)</label><input type="datetime-local" name="opens_at" class="form-control" value="{{ old('opens_at', $module->opens_at?->format('Y-m-d\TH:i')) }}"></div>
+            <div class="col-md-3 mb-3"><label class="form-label">Ditutup (opsional)</label><input type="datetime-local" name="closes_at" class="form-control" value="{{ old('closes_at', $module->closes_at?->format('Y-m-d\TH:i')) }}"></div>
+            <div class="col-md-3 mb-3"><label class="form-label">Maks. percobaan</label><input type="number" name="max_attempts" min="1" max="10" class="form-control" value="{{ old('max_attempts', $module->max_attempts) }}" placeholder="kosong = tanpa batas"></div>
+            <div class="col-md-9 mb-3 small text-muted align-self-end">Pilih jenis <strong>UTS</strong> atau <strong>UAS</strong> untuk ujian. Jika batas percobaan dikosongkan, UTS/UAS otomatis hanya boleh dikerjakan 1x. Di luar jadwal buka-tutup, mahasiswa tidak bisa mengerjakan.</div>
         </div>
         <button class="btn btn-brand">Simpan</button>
     </form>

@@ -13,7 +13,7 @@ use App\Models\Submission;
  */
 class ReportService
 {
-    public function __construct(private ProgressService $progress)
+    public function __construct(private ProgressService $progress, private AttendanceService $attendance)
     {
     }
 
@@ -21,6 +21,8 @@ class ReportService
     public function courseRows(Course $course): array
     {
         $moduleIds = $course->modules()->pluck('id');
+        $utsIds = $course->modules()->where('exam_type', 'uts')->pluck('id');
+        $uasIds = $course->modules()->where('exam_type', 'uas')->pluck('id');
         $rows = [];
 
         foreach ($course->students()->orderBy('name')->get() as $student) {
@@ -45,6 +47,9 @@ class ReportService
                 'progress' => $this->progress->percentage($student, $course),
                 'assignment_avg' => $assignmentPcts->isEmpty() ? null : round($assignmentPcts->avg(), 1),
                 'quiz_avg' => $quizPcts->isEmpty() ? null : round($quizPcts->avg(), 1),
+                'uts' => $this->examScore($student->id, $utsIds),
+                'uas' => $this->examScore($student->id, $uasIds),
+                'attendance' => $this->attendance->percentage($student, $course),
                 'final' => $final,
                 'letter' => $final === null ? '-' : GradeScale::letter($final),
             ];
@@ -57,14 +62,22 @@ class ReportService
     public function toCsv(Course $course): string
     {
         $out = fopen('php://temp', 'r+');
-        fputcsv($out, ['NPM', 'Nama', 'Progres (%)', 'Rata-rata Tugas', 'Rata-rata Kuis', 'Nilai Akhir', 'Huruf']);
+        fputcsv($out, ['NPM', 'Nama', 'Progres (%)', 'Presensi (%)', 'Rata-rata Tugas', 'Rata-rata Kuis', 'UTS', 'UAS', 'Nilai Akhir', 'Huruf']);
         foreach ($this->courseRows($course) as $r) {
-            fputcsv($out, [$r['npm'], $r['name'], $r['progress'], $r['assignment_avg'], $r['quiz_avg'], $r['final'], $r['letter']]);
+            fputcsv($out, [$r['npm'], $r['name'], $r['progress'], $r['attendance'], $r['assignment_avg'], $r['quiz_avg'], $r['uts'], $r['uas'], $r['final'], $r['letter']]);
         }
         rewind($out);
         $csv = stream_get_contents($out);
         fclose($out);
 
         return $csv;
+    }
+
+    /** Nilai terbaik pada ujian tertentu (null jika belum mengerjakan). */
+    private function examScore(int $userId, $moduleIds): ?float
+    {
+        $score = ModuleCompletion::where('user_id', $userId)->whereIn('course_module_id', $moduleIds)->whereNotNull('score')->max('score');
+
+        return $score === null ? null : round((float) $score, 1);
     }
 }

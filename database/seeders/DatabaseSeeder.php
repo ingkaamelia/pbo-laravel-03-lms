@@ -128,7 +128,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // ---------- Progres belajar ----------
-        // Ingka: PBO sudah selesai 100% (agar sertifikat bisa dicoba), Web 1 dari 3.
+        // Ingka: seluruh materi & kuis PBO sudah selesai, Web 1 dari 3.
         foreach ([$pboV1, $pboV2, $pboV3, $pbo->modules()->where('position', 5)->first()] as $m) {
             $this->done($ingka, $m);
         }
@@ -178,6 +178,9 @@ class DatabaseSeeder extends Seeder
             'body' => 'Kuis 1 dan Kuis 2 dapat dikerjakan berulang kali; nilai terbaik yang dipakai.']);
         Announcement::create(['course_id' => $web->id, 'user_id' => $dosen2->id, 'title' => 'Siapkan laptop',
             'body' => 'Pastikan PHP 8.3, Composer, dan MySQL sudah terpasang sebelum pertemuan praktikum.']);
+
+        // ---------- Presensi + UTS/UAS contoh ----------
+        $this->call(AttendanceExamSeeder::class);
     }
 
     // ================= Helper =================

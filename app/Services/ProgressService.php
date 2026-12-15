@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Domain\CourseContentFactory;
 use App\Domain\GradeResult;
 use App\Domain\QuizModule;
+use App\Exceptions\ExamNotAvailableException;
 use App\Exceptions\NotEnrolledException;
 use App\Interfaces\GradingInterface;
 use App\Models\Course;
@@ -62,6 +63,34 @@ class ProgressService
             ->all();
     }
 
+    /**
+     * Ujian/kuis hanya bisa dikerjakan pada jadwal buka-tutup dan selama batas percobaan belum habis.
+     *
+     * @throws ExamNotAvailableException
+     */
+    public function assertExamAvailable(User $user, CourseModule $module): void
+    {
+        if ($user->isAdmin()) {
+            return;
+        }
+
+        $label = $module->examLabel();
+        $state = $module->windowState();
+        if ($state === 'belum-buka') {
+            throw new ExamNotAvailableException("{$label} belum dibuka. Jadwal buka: ".$module->opens_at->translatedFormat('d M Y H:i').'.');
+        }
+        if ($state === 'tutup') {
+            throw new ExamNotAvailableException("{$label} sudah ditutup pada ".$module->closes_at->translatedFormat('d M Y H:i').'.');
+        }
+
+        if ($module->max_attempts) {
+            $attempts = (int) ModuleCompletion::where('user_id', $user->id)->where('course_module_id', $module->id)->value('attempts');
+            if ($attempts >= $module->max_attempts) {
+                throw new ExamNotAvailableException("Batas percobaan {$label} ({$module->max_attempts}x) sudah habis.");
+            }
+        }
+    }
+
     /** Tandai materi video selesai. */
     public function completeVideo(User $user, CourseModule $module): ModuleCompletion
     {
@@ -94,6 +123,8 @@ class ProgressService
         if (! $content instanceof QuizModule) {
             throw new InvalidArgumentException('Materi ini bukan kuis.');
         }
+
+        $this->assertExamAvailable($user, $module);
 
         $result = $this->quizGrader->grade(
             $content->evaluate($answers),

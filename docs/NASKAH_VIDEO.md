@@ -18,7 +18,7 @@ Siapkan: `php artisan migrate:fresh --seed`, `php artisan serve`, browser di `ht
 1. Login dosen → dashboard → kategori → buat kelas → tambah materi video → tambah materi kuis + soal → buat tugas → posting pengumuman.
 2. Logout, login mahasiswa → daftar kelas → tandai video selesai → kerjakan kuis (sengaja salah dulu, lalu lulus) → kumpulkan tugas.
 3. Login dosen → nilai tugas (tunjukkan penalti kalau terlambat) → buka Laporan, unduh CSV.
-4. Login mahasiswa Ingka → sertifikat (progres 100%).
+4. Login mahasiswa Ingka → presensi (tombol Hadir) dan halaman UTS/UAS.
 5. Tunjukkan hak akses: mahasiswa membuka `/categories` → 403.
 
 ## 07:00–12:00 Penerapan 14 materi PBO

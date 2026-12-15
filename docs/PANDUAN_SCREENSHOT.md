@@ -27,7 +27,7 @@ Buka **Paint**, tekan `Ctrl + V`, lalu **File → Save as → PNG** ke folder `d
 | `08-pengumpulan-tugas.png` | `ingka@lms.test` | `/assignments` → Tugas 1: Membuat Class Domain |
 | `09-penilaian-tugas.png` | `dosen@lms.test` | Tugas 0: Perkenalan (tampak catatan terlambat dan nilai akhir) |
 | `10-laporan-nilai.png` | `dosen@lms.test` | Laporan → Lihat (PBO101) |
-| `11-sertifikat.png` | `ingka@lms.test` | Kelas PBO101 → Lihat sertifikat |
+| `11-presensi.png` | `ingka@lms.test` | Kelas PBO101 → tab Presensi |
 | `12-hasil-test.png` | (terminal) | Hasil `php artisan test` ("28+ passed") |
 
 ## Setelah semua file ada

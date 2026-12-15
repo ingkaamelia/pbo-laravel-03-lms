@@ -42,7 +42,7 @@ progres belajar) berada di *custom class* PBO pada `app/Domain`, `app/Services`,
 | 7 | Pencarian & filter | Cari/filter kelas (judul, kode, kategori) dan tugas (judul, kelas) |
 | 8 | Laporan | Rekap progres & nilai per kelas, cetak, ekspor CSV |
 | 9 | Antarmuka | Responsif (Bootstrap 5) |
-| 10 | **Fitur pembeda** | **Progres belajar + kuis auto-grading + penalti keterlambatan tugas + sertifikat penyelesaian** |
+| 10 | **Fitur pembeda** | **Progres belajar + kuis auto-grading + penalti keterlambatan tugas + presensi per pertemuan + ujian UTS/UAS terjadwal** |
 | 11 | Fitur tambahan | Pengumuman kelas dari dosen untuk peserta |
 
 ### Akun demo (setelah `php artisan migrate --seed`)
@@ -53,7 +53,7 @@ Semua akun memakai password `password`.
 |---|---|---|
 | Dosen (admin) | `dosen@lms.test` | Pengampu PBO101 dan BD201 |
 | Dosen (admin) | `dosen2@lms.test` | Pengampu WEB201, JK301, UI101 |
-| Mahasiswa | `ingka@lms.test` | Progres PBO101 sudah 100% (sertifikat bisa dicoba) |
+| Mahasiswa | `ingka@lms.test` | Presensi, UTS (sudah ditutup) dan UAS (terjadwal) PBO101 bisa dicoba |
 | Mahasiswa | `budi@lms.test`, `siti@lms.test`, `rizky@lms.test`, `dewi@lms.test`, `andi@lms.test`, `maya@lms.test`, `fajar@lms.test` | Progres dan nilai bervariasi |
 
 Data contoh: 4 kategori, 6 kelas (1 draft), 14 materi video/kuis, 7 tugas, 8 mahasiswa, pengumpulan tugas (tepat waktu, terlambat, belum dinilai), dan pengumuman.
@@ -119,7 +119,7 @@ Menjalankan pengujian: `php artisan test`
 | ![Form materi](docs/screenshots/05-form-materi-kuis.png) **Form materi dan soal kuis** | ![Dashboard mahasiswa](docs/screenshots/06-dashboard-mahasiswa.png) **Dashboard mahasiswa** |
 | ![Kuis](docs/screenshots/07-kerjakan-kuis.png) **Mengerjakan kuis** | ![Tugas](docs/screenshots/08-pengumpulan-tugas.png) **Pengumpulan tugas** |
 | ![Penilaian](docs/screenshots/09-penilaian-tugas.png) **Penilaian tugas (penalti terlambat)** | ![Laporan](docs/screenshots/10-laporan-nilai.png) **Laporan nilai** |
-| ![Sertifikat](docs/screenshots/11-sertifikat.png) **Sertifikat penyelesaian** | ![Test](docs/screenshots/12-hasil-test.png) **Hasil `php artisan test`** |
+| ![Presensi](docs/screenshots/11-presensi.png) **Presensi pertemuan** | ![Test](docs/screenshots/12-hasil-test.png) **Hasil `php artisan test`** |
 
 ## 8. Video Demonstrasi
 

@@ -1,6 +1,12 @@
 @extends('layouts.app')
 @section('content')
 <h3 class="mb-4">Halo, {{ auth()->user()->name }} 👋</h3>
+@foreach ($openAttendance as $oa)
+    <div class="alert alert-success d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-check2-circle"></i> Presensi <strong>{{ $oa->course->code }}</strong> pertemuan {{ $oa->meeting_number }} sedang dibuka.</span>
+        <a href="{{ route('attendance.index', $oa->course) }}" class="btn btn-sm btn-brand">Presensi sekarang</a>
+    </div>
+@endforeach
 <div class="row g-3 mb-4">
     <div class="col-md-4"><div class="card"><div class="card-body">
         <div class="text-muted small">Kelas diikuti</div><div class="stat-number">{{ $courses->count() }}</div></div></div></div>
@@ -25,6 +31,16 @@
     </div>
     <div class="col-lg-5">
         <div class="card"><div class="card-body">
+            <h5>Jadwal UTS / UAS</h5>
+            <ul class="list-group list-group-flush mb-3">
+            @forelse ($exams as $e)
+                <li class="list-group-item px-0"><span class="badge text-bg-dark">{{ $e->examLabel() }}</span>
+                    <a href="{{ route('modules.show', [$e->course, $e]) }}">{{ $e->title }}</a>
+                    <div class="small text-muted">{{ $e->course->code }} · {{ $e->opens_at ? $e->opens_at->translatedFormat('d M Y H:i') : 'kapan saja' }}{{ $e->closes_at ? ' s/d '.$e->closes_at->translatedFormat('d M Y H:i') : '' }}</div></li>
+            @empty
+                <li class="list-group-item px-0 text-muted">Belum ada jadwal ujian.</li>
+            @endforelse
+            </ul>
             <h5>Tugas yang belum dikumpulkan</h5>
             <ul class="list-group list-group-flush">
             @forelse ($upcoming as $a)

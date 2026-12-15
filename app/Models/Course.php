@@ -37,6 +37,11 @@ class Course extends Model
         return $this->hasMany(Assignment::class);
     }
 
+    public function attendanceSessions(): HasMany
+    {
+        return $this->hasMany(AttendanceSession::class)->orderBy('meeting_number');
+    }
+
     public function announcements(): HasMany
     {
         return $this->hasMany(Announcement::class)->latest();
