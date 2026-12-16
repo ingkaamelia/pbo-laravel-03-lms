@@ -6,7 +6,7 @@
 ## 1. Nama & Deskripsi Aplikasi
 
 **Kelas Kita LMS** adalah aplikasi pembelajaran daring. Dosen (role *admin*) membuat kelas, materi (video & kuis), dan tugas.
-Mahasiswa (role *user*) mendaftar kelas, mengikuti materi, mengerjakan kuis yang dinilai otomatis, mengumpulkan tugas,
+Mahasiswa (role *user*) mendaftar kelas, mengikuti materi, mengerjakan kuis yang dinilai otomatis, mengumpulkan tugas melalui teks, tautan, atau lampiran file, mengisi absensi pada setiap mata kuliah dengan durasi yang diatur dosen,
 dan memantau progres belajar. Aplikasi ini **bukan sekadar CRUD**: logika bisnis (penilaian, penalti keterlambatan,
 progres belajar) berada di *custom class* PBO pada `app/Domain`, `app/Services`, `app/Interfaces`, `app/Traits`, dan `app/Exceptions`.
 
@@ -37,13 +37,14 @@ progres belajar) berada di *custom class* PBO pada `app/Domain`, `app/Services`,
 | 2 | Hak akses | Role `admin` (dosen) dan `user` (mahasiswa) lewat middleware `EnsureRole` |
 | 3 | Dashboard | Ringkasan berbeda untuk dosen dan mahasiswa |
 | 4 | CRUD (4 entitas) | Kategori, Kelas, Materi (+ soal kuis), Tugas |
-| 5 | Database | 10 tabel aplikasi, belasan relasi Eloquent |
+| 5 | Database | 12 tabel aplikasi, belasan relasi Eloquent |
 | 6 | Validasi & keamanan | Validasi form, CSRF, middleware role, pengecekan kepemilikan modul-kelas, kunci pengumpulan setelah dinilai |
 | 7 | Pencarian & filter | Cari/filter kelas (judul, kode, kategori) dan tugas (judul, kelas) |
 | 8 | Laporan | Rekap progres & nilai per kelas, cetak, ekspor CSV |
 | 9 | Antarmuka | Responsif (Bootstrap 5) |
-| 10 | **Fitur pembeda** | **Progres belajar + kuis auto-grading + penalti keterlambatan tugas + presensi per pertemuan + ujian UTS/UAS terjadwal** |
-| 11 | Fitur tambahan | Pengumuman kelas dari dosen untuk peserta |
+| 10 | **Fitur pembeda** | **Progres belajar + kuis auto-grading + penalti keterlambatan tugas + presensi per mata kuliah/pertemuan dengan durasi pilihan dosen + ujian UTS/UAS terjadwal** |
+| 11 | Pengumpulan tugas | Teks, tautan, dan lampiran PDF, Word, PowerPoint, Excel, TXT, ZIP, JPG, atau PNG (maks. 10 MB) |
+| 12 | Fitur tambahan | Pengumuman kelas dari dosen untuk peserta |
 
 ### Akun demo (setelah `php artisan migrate --seed`)
 
@@ -56,9 +57,9 @@ Semua akun memakai password `password`.
 | Mahasiswa | `ingka@lms.test` | Presensi, UTS (sudah ditutup) dan UAS (terjadwal) PBO101 bisa dicoba |
 | Mahasiswa | `budi@lms.test`, `siti@lms.test`, `rizky@lms.test`, `dewi@lms.test`, `andi@lms.test`, `maya@lms.test`, `fajar@lms.test` | Progres dan nilai bervariasi |
 
-Data contoh: 4 kategori, 6 kelas (1 draft), 14 materi video/kuis, 7 tugas, 8 mahasiswa, pengumpulan tugas (tepat waktu, terlambat, belum dinilai), dan pengumuman.
+Data contoh: 4 kategori, 6 kelas (1 draft), 16 materi video/kuis, 7 tugas, 8 mahasiswa, pengumpulan tugas (tepat waktu, terlambat, belum dinilai), dan pengumuman.
 
-> URL video pada data contoh adalah **tempat pengganti**. Ganti dengan video belajar sungguhan lewat menu *Kelas → pilih kelas → Edit materi*.
+> Tautan YouTube berbeda sudah diisi untuk materi video pada semua mata kuliah contoh. Dosen tetap dapat mengganti tautan lewat menu *Kelas → pilih kelas → Edit materi*.
 
 ## 5. Pemetaan Implementasi 14 Materi PBO
 
@@ -87,7 +88,7 @@ Prasyarat: PHP ≥ 8.3 (ekstensi `pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`),
 
 ```bash
 # 1. Clone
-git clone https://github.com/<ingka amelia >/pbo-laravel-03-lms.git
+git clone https://github.com/ingkaamelia/pbo-laravel-03-lms.git
 cd pbo-laravel-03-lms
 
 # 2. Install dependency
@@ -112,15 +113,28 @@ Menjalankan pengujian: `php artisan test`
 
 ## 7. Screenshot Aplikasi
 
-| | |
+Folder `docs/screenshots/` saat ini belum berisi screenshot aplikasi. Setelah menjalankan aplikasi, ambil gambar asli dan simpan dengan nama berikut agar README menampilkan bukti fitur yang sesuai:
+
+| Nama file | Isi screenshot |
 |---|---|
-| ![Login](docs/screenshots/01-login.png) **Login** | ![Dashboard dosen](docs/screenshots/02-dashboard-dosen.png) **Dashboard dosen** |
-| ![Katalog kelas](docs/screenshots/03-katalog-kelas.png) **Katalog kelas + pencarian** | ![Detail kelas](docs/screenshots/04-detail-kelas.png) **Detail kelas + pengumuman** |
-| ![Form materi](docs/screenshots/05-form-materi-kuis.png) **Form materi dan soal kuis** | ![Dashboard mahasiswa](docs/screenshots/06-dashboard-mahasiswa.png) **Dashboard mahasiswa** |
-| ![Kuis](docs/screenshots/07-kerjakan-kuis.png) **Mengerjakan kuis** | ![Tugas](docs/screenshots/08-pengumpulan-tugas.png) **Pengumpulan tugas** |
-| ![Penilaian](docs/screenshots/09-penilaian-tugas.png) **Penilaian tugas (penalti terlambat)** | ![Laporan](docs/screenshots/10-laporan-nilai.png) **Laporan nilai** |
-| ![Presensi](docs/screenshots/11-presensi.png) **Presensi pertemuan** | ![Test](docs/screenshots/12-hasil-test.png) **Hasil `php artisan test`** |
+| `01-login.png` | Halaman login |
+| `02-dashboard-dosen.png` | Dashboard dosen |
+| `03-katalog-kelas.png` | Katalog kelas dan pencarian |
+| `04-detail-kelas.png` | Detail mata kuliah |
+| `05-form-materi-kuis.png` | Form materi dan soal kuis |
+| `06-dashboard-mahasiswa.png` | Dashboard mahasiswa |
+| `07-kerjakan-kuis.png` | Halaman mengerjakan kuis |
+| `08-pengumpulan-tugas.png` | Form pengumpulan teks, tautan, dan lampiran |
+| `09-penilaian-tugas.png` | Penilaian tugas |
+| `10-laporan-nilai.png` | Laporan nilai |
+| `11-presensi.png` | Absensi mata kuliah dengan timer durasi pilihan dosen |
+| `12-hasil-test.png` | Hasil pengujian (setelah dijalankan) |
 
-## 8. Video Demonstrasi
+Panduan mengambil gambar: [docs/PANDUAN_SCREENSHOT.md](docs/PANDUAN_SCREENSHOT.md).
+## 8. Arsip Backup
 
-📺 _( Video Youtobe Menyusul )_
+`backup_sebelum_upgrade_20261215.zip` berisi salinan 164 folder backup (5.070 file) sebelum pembaruan. Arsip ini hanya untuk referensi/pemulihan dan tidak diperlukan untuk menjalankan aplikasi. Folder backup terpisah sudah dikeluarkan dari struktur repo agar daftar file tetap rapi.
+
+## 9. Video Demonstrasi
+
+📺 Video demonstrasi aplikasi belum ditambahkan. Tautan video pembelajaran pada setiap materi sudah diisi di data seeder dan dapat diperbarui oleh dosen melalui **Kelas → pilih kelas → Edit materi**.
