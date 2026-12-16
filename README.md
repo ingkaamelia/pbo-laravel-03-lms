@@ -146,4 +146,4 @@ Screenshot yang belum tersedia: dashboard mahasiswa, form tambah/edit materi dan
 
 ## 9. Video Demonstrasi
 
-📺 Video demonstrasi aplikasi belum ditambahkan. Tautan video pembelajaran pada setiap materi sudah diisi di data seeder dan dapat diperbarui oleh dosen melalui **Kelas → pilih kelas → Edit materi**.
+📺 Video YouTube menyusul.
