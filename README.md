@@ -138,11 +138,11 @@ Screenshot berikut disusun sesuai alur penggunaan aplikasi:
 </tr>
 <tr>
 <td align="center"><img src="docs/screenshots/11-presensi.png" width="480" alt="Halaman presensi"><br>11 · Presensi dengan durasi sesi</td>
-<td></td>
+<td align="center"><img src="docs/screenshots/12-hasil-test.png" width="480" alt="Hasil pengujian"><br>12 · Hasil pengujian: 44 tes lulus</td>
 </tr>
 </table>
 
-Screenshot yang belum tersedia: form tambah/edit materi dan kuis, penilaian tugas, serta hasil perintah `php artisan test`. Screenshot VS Code yang hanya menunjukkan server berjalan tidak dimasukkan sebagai bukti hasil pengujian.
+Screenshot yang belum tersedia: form tambah/edit materi dan kuis serta penilaian tugas.
 
 ## 8. Arsip Backup
 
