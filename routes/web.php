@@ -58,7 +58,7 @@ Route::middleware('auth')->group(function () {
         Route::post('submissions/{submission}/grade', [SubmissionController::class, 'grade'])->name('submissions.grade');
 
         Route::post('courses/{course}/attendance', [AttendanceController::class, 'store'])->name('attendance.store');
-        Route::get('courses/{course}/attendance/{attendanceSession}', [AttendanceController::class, 'show'])->whereNumber('attendanceSession')->name('attendance.show');
+        Route::get('courses/{course}/attendance/{attendanceSession}', [AttendanceController::class, 'show'])->name('attendance.show');
         Route::put('courses/{course}/attendance/{attendanceSession}', [AttendanceController::class, 'update'])->name('attendance.update');
         Route::post('courses/{course}/attendance/{attendanceSession}/toggle', [AttendanceController::class, 'toggle'])->name('attendance.toggle');
         Route::delete('courses/{course}/attendance/{attendanceSession}', [AttendanceController::class, 'destroy'])->name('attendance.destroy');
@@ -73,7 +73,6 @@ Route::middleware('auth')->group(function () {
     Route::get('courses/{course}', [CourseController::class, 'show'])->whereNumber('course')->name('courses.show');
     Route::post('courses/{course}/enroll', [EnrollmentController::class, 'store'])->name('courses.enroll');
     Route::delete('courses/{course}/enroll', [EnrollmentController::class, 'destroy'])->name('courses.unenroll');
-
     Route::get('courses/{course}/attendance', [AttendanceController::class, 'index'])->whereNumber('course')->name('attendance.index');
     Route::post('courses/{course}/attendance/{attendanceSession}/present', [AttendanceController::class, 'present'])->name('attendance.present');
 
