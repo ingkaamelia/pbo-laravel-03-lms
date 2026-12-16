@@ -121,24 +121,28 @@ Screenshot berikut disusun sesuai alur penggunaan aplikasi:
 <td align="center"><img src="docs/screenshots/02-dashboard-dosen.png" width="480" alt="Dashboard dosen"><br>02 · Dashboard dosen</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/03-katalog-kelas.png" width="480" alt="Katalog kelas"><br>03 · Katalog kelas</td>
-<td align="center"><img src="docs/screenshots/04-detail-kelas.png" width="480" alt="Detail kelas"><br>04 · Detail kelas dan pengumuman</td>
+<td align="center"><img src="docs/screenshots/03-dashboard-mahasiswa.png" width="480" alt="Dashboard mahasiswa"><br>03 · Dashboard mahasiswa</td>
+<td align="center"><img src="docs/screenshots/04-katalog-kelas.png" width="480" alt="Katalog kelas"><br>04 · Katalog kelas</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/05-materi-dan-tugas-kelas.png" width="480" alt="Materi dan tugas di kelas"><br>05 · Materi dan tugas di kelas</td>
-<td align="center"><img src="docs/screenshots/06-kuis-laravel.png" width="480" alt="Halaman kuis"><br>06 · Halaman kuis</td>
+<td align="center"><img src="docs/screenshots/05-detail-kelas.png" width="480" alt="Detail kelas"><br>05 · Detail kelas dan pengumuman</td>
+<td align="center"><img src="docs/screenshots/06-materi-dan-tugas-kelas.png" width="480" alt="Materi dan tugas di kelas"><br>06 · Materi dan tugas di kelas</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/07-pengumpulan-tugas.png" width="480" alt="Form pengumpulan tugas"><br>07 · Form pengumpulan tugas</td>
-<td align="center"><img src="docs/screenshots/08-daftar-tugas.png" width="480" alt="Daftar tugas"><br>08 · Daftar tugas</td>
+<td align="center"><img src="docs/screenshots/07-kuis-laravel.png" width="480" alt="Halaman kuis"><br>07 · Halaman kuis</td>
+<td align="center"><img src="docs/screenshots/08-pengumpulan-tugas.png" width="480" alt="Form pengumpulan tugas"><br>08 · Form pengumpulan tugas</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/09-laporan-nilai.png" width="480" alt="Laporan nilai"><br>09 · Laporan progres dan nilai</td>
-<td align="center"><img src="docs/screenshots/10-presensi.png" width="480" alt="Halaman presensi"><br>10 · Presensi dengan durasi sesi</td>
+<td align="center"><img src="docs/screenshots/09-daftar-tugas.png" width="480" alt="Daftar tugas"><br>09 · Daftar tugas</td>
+<td align="center"><img src="docs/screenshots/10-laporan-nilai.png" width="480" alt="Laporan progres dan nilai"><br>10 · Laporan progres dan nilai</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/11-presensi.png" width="480" alt="Halaman presensi"><br>11 · Presensi dengan durasi sesi</td>
+<td></td>
 </tr>
 </table>
 
-Screenshot yang belum tersedia: dashboard mahasiswa, form tambah/edit materi dan kuis, penilaian tugas, serta hasil perintah `php artisan test`. Screenshot VS Code yang hanya menunjukkan server berjalan tidak dimasukkan sebagai bukti hasil pengujian.
+Screenshot yang belum tersedia: form tambah/edit materi dan kuis, penilaian tugas, serta hasil perintah `php artisan test`. Screenshot VS Code yang hanya menunjukkan server berjalan tidak dimasukkan sebagai bukti hasil pengujian.
 
 ## 8. Arsip Backup
 
