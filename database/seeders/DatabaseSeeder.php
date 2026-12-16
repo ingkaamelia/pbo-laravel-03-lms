@@ -22,6 +22,17 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     private const VIDEO_URL = 'https://www.youtube.com/watch?v=GANTI_DENGAN_VIDEO_ANDA';
+    private const VIDEO_PBO_CLASS = 'https://www.youtube.com/watch?v=VHAb_DMphVw';
+    private const VIDEO_PBO_CONSTRUCTOR = 'https://www.youtube.com/watch?v=zi3LWaFokvY';
+    private const VIDEO_PBO_INHERITANCE = 'https://www.youtube.com/watch?v=_P2t0lCzU-Q';
+    private const VIDEO_PBO_INTERFACE = 'https://www.youtube.com/watch?v=IkD2y4ubFdw';
+    private const VIDEO_LARAVEL_INSTALL = 'https://www.youtube.com/watch?v=_hGrYcv5hKY';
+    private const VIDEO_LARAVEL_ROUTING = 'https://www.youtube.com/watch?v=ZBx7Dy2r1XY';
+    private const VIDEO_DB_INTRO = 'https://www.youtube.com/watch?v=xYBclb-sYQ4';
+    private const VIDEO_DB_SQL = 'https://www.youtube.com/watch?v=zjApL2gF-EI';
+    private const VIDEO_NETWORK_OSI = 'https://www.youtube.com/watch?v=2y_AtXGNans';
+    private const VIDEO_UI_PRINCIPLES = 'https://www.youtube.com/watch?v=vcFyKsUvnZM';
+    private const VIDEO_UI_WIREFRAME = 'https://www.youtube.com/watch?v=wUm9NGolBXo';
 
     public function run(): void
     {
@@ -62,9 +73,9 @@ class DatabaseSeeder extends Seeder
             'description' => 'Kelas ini belum dipublikasikan.', 'is_published' => false]);
 
         // ---------- Materi ----------
-        $pboV1 = $this->video($pbo, 'Pengenalan Class dan Object', 1, 12);
-        $pboV2 = $this->video($pbo, 'Property, Method, dan Constructor', 2, 15);
-        $pboV3 = $this->video($pbo, 'Inheritance dan Polymorphism', 3, 18);
+        $pboV1 = $this->video($pbo, 'Pengenalan Class dan Object', 1, 12, self::VIDEO_PBO_CLASS);
+        $pboV2 = $this->video($pbo, 'Property, Method, dan Constructor', 2, 15, self::VIDEO_PBO_CONSTRUCTOR);
+        $pboV3 = $this->video($pbo, 'Inheritance dan Polymorphism', 3, 18, self::VIDEO_PBO_INHERITANCE);
         $pboQ1 = $this->quiz($pbo, 'Kuis 1: Dasar PBO', 4, 70, [
             ['Keyword PHP untuk mewarisi class adalah...', 'implements', 'extends', 'inherits', 'uses', 'b'],
             ['Abstract class dapat diinstansiasi langsung dengan "new".', 'Benar', 'Salah', 'Hanya di PHP 8', 'Tergantung constructor', 'b'],
@@ -72,37 +83,37 @@ class DatabaseSeeder extends Seeder
             ['Modifier agar property hanya dapat diakses dari dalam class itu sendiri adalah...', 'public', 'private', 'static', 'final', 'b'],
             ['Method bernama sama dengan perilaku berbeda pada child class disebut...', 'Encapsulation', 'Polymorphism', 'Abstraction', 'Composition', 'b'],
         ]);
-        $this->video($pbo, 'Interface, Trait, dan Exception', 5, 20);
+        $this->video($pbo, 'Interface, Trait, dan Exception', 5, 20, self::VIDEO_PBO_INTERFACE);
         $pboQ2 = $this->quiz($pbo, 'Kuis 2: Interface dan Exception', 6, 70, [
             ['Keyword untuk menerapkan interface pada class adalah...', 'extends', 'implements', 'include', 'import', 'b'],
             ['Trait dipakai di dalam class dengan keyword...', 'use', 'trait', 'with', 'mixin', 'a'],
             ['Blok untuk menangkap kesalahan di PHP adalah...', 'if-else', 'switch', 'try-catch', 'for', 'c'],
         ]);
 
-        $webV1 = $this->video($web, 'Instalasi dan Struktur Laravel', 1, 14);
-        $this->video($web, 'Routing, Controller, dan View', 2, 20);
+        $webV1 = $this->video($web, 'Instalasi dan Struktur Laravel', 1, 14, self::VIDEO_LARAVEL_INSTALL);
+        $this->video($web, 'Routing, Controller, dan View', 2, 20, self::VIDEO_LARAVEL_ROUTING);
         $webQ = $this->quiz($web, 'Kuis Dasar Laravel', 3, 70, [
             ['Laravel menerapkan pola arsitektur...', 'MVC', 'MVVM', 'Monolith saja', 'Microkernel', 'a'],
             ['Perintah untuk menjalankan server pengembangan Laravel adalah...', 'php serve', 'php artisan serve', 'npm start', 'composer run', 'b'],
             ['File tempat mendefinisikan route web berada di...', 'app/web.php', 'config/routes.php', 'routes/web.php', 'public/routes.php', 'c'],
         ]);
 
-        $bdV1 = $this->video($bd, 'Pengenalan Basis Data Relasional', 1, 16);
-        $this->video($bd, 'Perintah SQL Dasar', 2, 22);
+        $bdV1 = $this->video($bd, 'Pengenalan Basis Data Relasional', 1, 16, self::VIDEO_DB_INTRO);
+        $this->video($bd, 'Perintah SQL Dasar', 2, 22, self::VIDEO_DB_SQL);
         $bdQ = $this->quiz($bd, 'Kuis SQL', 3, 60, [
             ['Kolom yang mengidentifikasi unik tiap baris disebut...', 'Foreign key', 'Primary key', 'Index', 'Trigger', 'b'],
             ['Perintah SQL untuk menampilkan data adalah...', 'INSERT', 'UPDATE', 'SELECT', 'DROP', 'c'],
             ['Satu kategori memiliki banyak kelas adalah contoh relasi...', 'One to many', 'One to one', 'Many to many', 'Tidak berelasi', 'a'],
         ]);
 
-        $jkV1 = $this->video($jk, 'Model OSI dan TCP/IP', 1, 17);
+        $jkV1 = $this->video($jk, 'Model OSI dan TCP/IP', 1, 17, self::VIDEO_NETWORK_OSI);
         $jkQ = $this->quiz($jk, 'Kuis Jaringan', 2, 70, [
             ['Jumlah layer pada model OSI adalah...', '4', '5', '6', '7', 'd'],
             ['Alamat IPv4 memiliki panjang...', '16 bit', '32 bit', '64 bit', '128 bit', 'b'],
         ]);
 
-        $this->video($ui, 'Prinsip Dasar Desain Antarmuka', 1, 13);
-        $this->video($ui, 'Membuat Wireframe', 2, 15);
+        $this->video($ui, 'Prinsip Dasar Desain Antarmuka', 1, 13, self::VIDEO_UI_PRINCIPLES);
+        $this->video($ui, 'Membuat Wireframe', 2, 15, self::VIDEO_UI_WIREFRAME);
 
         // ---------- Tugas ----------
         $tPbo0 = $this->assignment($pbo, 'Tugas 0: Perkenalan', 'Perkenalkan diri Anda dan jelaskan harapan Anda di kelas ini.', now()->subDays(10));
@@ -185,11 +196,11 @@ class DatabaseSeeder extends Seeder
 
     // ================= Helper =================
 
-    private function video(Course $course, string $title, int $position, int $minutes): CourseModule
+    private function video(Course $course, string $title, int $position, int $minutes, ?string $videoUrl = null): CourseModule
     {
         return $course->modules()->create([
             'title' => $title, 'type' => 'video', 'position' => $position,
-            'video_url' => self::VIDEO_URL, 'duration_minutes' => $minutes,
+            'video_url' => $videoUrl ?? self::VIDEO_URL, 'duration_minutes' => $minutes,
             'description' => 'Ganti URL video ini dengan video materi Anda (menu Edit materi).',
         ]);
     }
