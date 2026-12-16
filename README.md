@@ -142,7 +142,6 @@ Screenshot berikut disusun sesuai alur penggunaan aplikasi:
 </tr>
 </table>
 
-Screenshot yang belum tersedia: form tambah/edit materi dan kuis serta penilaian tugas.
 
 ## 8. Arsip Backup
 
