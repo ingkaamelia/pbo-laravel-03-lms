@@ -113,22 +113,32 @@ Menjalankan pengujian: `php artisan test`
 
 ## 7. Screenshot Aplikasi
 
-Folder `docs/screenshots/` saat ini belum berisi screenshot aplikasi. Setelah menjalankan aplikasi, ambil gambar asli dan simpan dengan nama berikut agar README menampilkan bukti fitur yang sesuai:
+Screenshot berikut disusun sesuai alur penggunaan aplikasi:
 
-| Nama file | Isi screenshot |
-|---|---|
-| `01-login.png` | Halaman login |
-| `02-dashboard-dosen.png` | Dashboard dosen |
-| `03-katalog-kelas.png` | Katalog kelas dan pencarian |
-| `04-detail-kelas.png` | Detail mata kuliah |
-| `05-form-materi-kuis.png` | Form materi dan soal kuis |
-| `06-dashboard-mahasiswa.png` | Dashboard mahasiswa |
-| `07-kerjakan-kuis.png` | Halaman mengerjakan kuis |
-| `08-pengumpulan-tugas.png` | Form pengumpulan teks, tautan, dan lampiran |
-| `09-penilaian-tugas.png` | Penilaian tugas |
-| `10-laporan-nilai.png` | Laporan nilai |
-| `11-presensi.png` | Absensi mata kuliah dengan timer durasi pilihan dosen |
-| `12-hasil-test.png` | Hasil pengujian (setelah dijalankan) |
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/01-login.png" width="480" alt="Login"><br>01 · Login</td>
+<td align="center"><img src="docs/screenshots/02-dashboard-dosen.png" width="480" alt="Dashboard dosen"><br>02 · Dashboard dosen</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/03-katalog-kelas.png" width="480" alt="Katalog kelas"><br>03 · Katalog kelas</td>
+<td align="center"><img src="docs/screenshots/04-detail-kelas.png" width="480" alt="Detail kelas"><br>04 · Detail kelas dan pengumuman</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/05-materi-dan-tugas-kelas.png" width="480" alt="Materi dan tugas di kelas"><br>05 · Materi dan tugas di kelas</td>
+<td align="center"><img src="docs/screenshots/06-kuis-laravel.png" width="480" alt="Halaman kuis"><br>06 · Halaman kuis</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/07-pengumpulan-tugas.png" width="480" alt="Form pengumpulan tugas"><br>07 · Form pengumpulan tugas</td>
+<td align="center"><img src="docs/screenshots/08-daftar-tugas.png" width="480" alt="Daftar tugas"><br>08 · Daftar tugas</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/09-laporan-nilai.png" width="480" alt="Laporan nilai"><br>09 · Laporan progres dan nilai</td>
+<td align="center"><img src="docs/screenshots/10-presensi.png" width="480" alt="Halaman presensi"><br>10 · Presensi dengan durasi sesi</td>
+</tr>
+</table>
+
+Screenshot yang belum tersedia: dashboard mahasiswa, form tambah/edit materi dan kuis, penilaian tugas, serta hasil perintah `php artisan test`. Screenshot VS Code yang hanya menunjukkan server berjalan tidak dimasukkan sebagai bukti hasil pengujian.
 
 Panduan mengambil gambar: [docs/PANDUAN_SCREENSHOT.md](docs/PANDUAN_SCREENSHOT.md).
 ## 8. Arsip Backup
