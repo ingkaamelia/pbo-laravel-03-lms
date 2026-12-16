@@ -25,9 +25,11 @@
     @endif
     @if ($submission) <p class="small text-muted">Terakhir dikirim: {{ $submission->submitted_at->format('d M Y H:i') }} @if($submission->is_late)<span class="badge text-bg-warning">Terlambat</span>@endif</p> @endif
     @unless ($submission && $submission->graded_at)
-    <form method="POST" action="{{ route('assignments.submit', $assignment) }}">@csrf
-        <div class="mb-3"><label class="form-label">Jawaban / keterangan</label><textarea name="content" rows="4" class="form-control" required>{{ old('content', $submission->content ?? '') }}</textarea></div>
+    <form method="POST" action="{{ route('assignments.submit', $assignment) }}" enctype="multipart/form-data">@csrf
+        <div class="mb-3"><label class="form-label">Jawaban / keterangan</label><textarea name="content" rows="4" class="form-control">{{ old('content', $submission->content ?? '') }}</textarea></div>
         <div class="mb-3"><label class="form-label">Tautan (opsional, mis. GitHub/Drive)</label><input name="link_url" class="form-control" value="{{ old('link_url', $submission->link_url ?? '') }}"></div>
+        <div class="mb-3"><label class="form-label">Lampiran tugas (PDF/dokumen/gambar/ZIP, maks. 10 MB)</label><input type="file" name="attachment" class="form-control" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.jpg,.jpeg,.png"><div class="form-text">Format yang diterima: PDF, Word, PowerPoint, Excel, teks, ZIP, JPG, PNG.</div></div>
+        @if ($submission?->file_path)<p class="small">Lampiran saat ini: <a href="{{ asset('storage/'.$submission->file_path) }}" target="_blank" rel="noopener">Unduh berkas</a>. Unggah file baru untuk menggantinya.</p>@endif
         <button class="btn btn-brand">{{ $submission ? 'Kirim ulang' : 'Kumpulkan' }}</button>
     </form>
     @endunless
@@ -43,6 +45,7 @@
             </div>
             <p class="mb-1 mt-2">{!! nl2br(e($s->content)) !!}</p>
             @if ($s->link_url)<a href="{{ $s->link_url }}" target="_blank" rel="noopener">{{ $s->link_url }}</a>@endif
+            @if ($s->file_path)<div><a href="{{ asset('storage/'.$s->file_path) }}" target="_blank" rel="noopener">Unduh lampiran tugas</a></div>@endif
             <form method="POST" action="{{ route('submissions.grade', $s) }}" class="row g-2 mt-2">@csrf
                 <div class="col-md-2"><input type="number" step="0.01" name="raw_score" class="form-control" placeholder="Nilai" value="{{ $s->raw_score }}" required></div>
                 <div class="col-md-7"><input name="feedback" class="form-control" placeholder="Catatan" value="{{ $s->feedback }}"></div>

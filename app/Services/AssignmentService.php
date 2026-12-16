@@ -42,8 +42,9 @@ class AssignmentService
         return Submission::updateOrCreate(
             ['assignment_id' => $assignment->id, 'user_id' => $user->id],
             [
-                'content' => $data['content'],
+                'content' => $data['content'] ?? null,
                 'link_url' => $data['link_url'] ?? null,
+                'file_path' => $data['file_path'] ?? ($existing?->file_path),
                 'submitted_at' => now(),
                 'is_late' => $assignment->isPastDue(),
             ],

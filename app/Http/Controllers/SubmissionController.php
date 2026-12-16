@@ -8,6 +8,7 @@ use App\Models\Submission;
 use App\Services\AssignmentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SubmissionController extends Controller
 {
@@ -19,13 +20,19 @@ class SubmissionController extends Controller
     public function store(Request $request, Assignment $assignment): RedirectResponse
     {
         $data = $request->validate([
-            'content' => ['required', 'string', 'max:5000'],
+            'content' => ['nullable', 'string', 'max:5000', 'required_without_all:link_url,attachment'],
             'link_url' => ['nullable', 'url', 'max:255'],
+            'attachment' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,txt,zip,jpg,jpeg,png', 'max:10240'],
         ]);
+
+        if ($request->hasFile('attachment')) {
+            $data['file_path'] = $request->file('attachment')->store('submissions', 'public');
+        }
 
         try {
             $this->assignments->submit($request->user(), $assignment, $data);
         } catch (LmsException $e) {
+            if (isset($data['file_path'])) Storage::disk('public')->delete($data['file_path']);
             return back()->with('error', $e->getMessage())->withInput();
         }
 
