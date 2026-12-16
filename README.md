@@ -149,4 +149,4 @@ Screenshot berikut disusun sesuai alur penggunaan aplikasi:
 
 ## 9. Video Demonstrasi
 
-📺 Video YouTube menyusul.
+[Tonton video demonstrasi Kelas Kita LMS di YouTube](https://youtu.be/35PHJvqtEw0?si=UAw9YPKQs3Tgfg8E)
