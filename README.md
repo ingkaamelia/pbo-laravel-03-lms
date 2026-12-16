@@ -140,7 +140,6 @@ Screenshot berikut disusun sesuai alur penggunaan aplikasi:
 
 Screenshot yang belum tersedia: dashboard mahasiswa, form tambah/edit materi dan kuis, penilaian tugas, serta hasil perintah `php artisan test`. Screenshot VS Code yang hanya menunjukkan server berjalan tidak dimasukkan sebagai bukti hasil pengujian.
 
-Panduan mengambil gambar: [docs/PANDUAN_SCREENSHOT.md](docs/PANDUAN_SCREENSHOT.md).
 ## 8. Arsip Backup
 
 `backup_sebelum_upgrade_20261215.zip` berisi salinan 164 folder backup (5.070 file) sebelum pembaruan. Arsip ini hanya untuk referensi/pemulihan dan tidak diperlukan untuk menjalankan aplikasi. Folder backup terpisah sudah dikeluarkan dari struktur repo agar daftar file tetap rapi.
